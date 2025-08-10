@@ -1,0 +1,193 @@
+{
+  "artifact": {
+    "type": "SRS",
+    "title": "AI 개발팀 오케스트레이터 소프트웨어 요구사항 명세서",
+    "version": 1,
+    "json": {
+      "functional_requirements": [
+        {
+          "id": "FR-001",
+          "category": "사용자 인증",
+          "requirements": [
+            {
+              "id": "FR-001-01",
+              "description": "사용자는 이메일과 비밀번호로 회원가입할 수 있다",
+              "priority": "HIGH",
+              "test_scenario": "유효한 이메일과 8자 이상 비밀번호로 회원가입 시 성공"
+            },
+            {
+              "id": "FR-001-02", 
+              "description": "사용자는 등록된 계정으로 로그인할 수 있다",
+              "priority": "HIGH",
+              "test_scenario": "올바른 이메일/비밀번호 입력 시 JWT 토큰 발급 및 대시보드 이동"
+            },
+            {
+              "id": "FR-001-03",
+              "description": "사용자는 비밀번호를 재설정할 수 있다", 
+              "priority": "MEDIUM",
+              "test_scenario": "이메일 인증을 통한 비밀번호 재설정 링크 발송 및 변경"
+            }
+          ]
+        },
+        {
+          "id": "FR-002",
+          "category": "프로젝트 관리",
+          "requirements": [
+            {
+              "id": "FR-002-01",
+              "description": "사용자는 새로운 프로젝트를 생성할 수 있다",
+              "priority": "HIGH", 
+              "test_scenario": "프로젝트명, 설명, 창업자 아이디어 입력으로 프로젝트 생성"
+            },
+            {
+              "id": "FR-002-02",
+              "description": "사용자는 자신의 프로젝트 목록을 조회할 수 있다",
+              "priority": "HIGH",
+              "test_scenario": "로그인한 사용자의 소유 프로젝트만 필터링되어 표시"
+            },
+            {
+              "id": "FR-002-03",
+              "description": "사용자는 프로젝트 상태를 변경할 수 있다",
+              "priority": "MEDIUM",
+              "test_scenario": "DRAFT → ACTIVE → COMPLETED → ARCHIVED 상태 전환"
+            }
+          ]
+        },
+        {
+          "id": "FR-003",
+          "category": "AI 협업",
+          "requirements": [
+            {
+              "id": "FR-003-01",
+              "description": "시스템은 10개 역할의 AI 에이전트를 제공한다",
+              "priority": "HIGH",
+              "test_scenario": "PM, BE, FE, OPS, DATA, MKT, INV, DES, LEGAL, CA 역할별 응답 생성"
+            },
+            {
+              "id": "FR-003-02",
+              "description": "AI 에이전트들은 실시간으로 협업 채팅을 진행한다",
+              "priority": "HIGH", 
+              "test_scenario": "창업자 아이디어 입력 후 순차적 역할별 의견 제시 및 토론"
+            },
+            {
+              "id": "FR-003-03",
+              "description": "협업 결과는 의사결정 로그로 기록된다",
+              "priority": "MEDIUM",
+              "test_scenario": "각 단계별 결정사항과 근거가 구조화되어 저장"
+            }
+          ]
+        },
+        {
+          "id": "FR-004",
+          "category": "산출물 관리",
+          "requirements": [
+            {
+              "id": "FR-004-01",
+              "description": "시스템은 10종류의 산출물을 자동 생성한다",
+              "priority": "HIGH",
+              "test_scenario": "협업 완료 후 PRD, SRS, FSD, ERD, API, WF, POLICY, BIZ, INV, UI 문서 생성"
+            },
+            {
+              "id": "FR-004-02",
+              "description": "산출물은 JSON과 Markdown 형식으로 동시 저장된다",
+              "priority": "HIGH",
+              "test_scenario": "각 산출물마다 .json과 .md 파일 쌍으로 저장"
+            },
+            {
+              "id": "FR-004-03",
+              "description": "사용자는 산출물을 수정하고 버전을 관리할 수 있다",
+              "priority": "MEDIUM",
+              "test_scenario": "문서 편집 시 새 버전 생성 및 변경 이력 추적"
+            }
+          ]
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "category": "성능",
+          "requirements": [
+            {
+              "id": "NFR-001",
+              "description": "AI 응답 생성 시간은 5초 이내여야 한다",
+              "measurement": "평균 응답 시간 < 5초",
+              "test_method": "부하 테스트"
+            },
+            {
+              "id": "NFR-002", 
+              "description": "시스템은 동시 사용자 1000명을 지원해야 한다",
+              "measurement": "1000 concurrent users",
+              "test_method": "스트레스 테스트"
+            }
+          ]
+        },
+        {
+          "category": "보안",
+          "requirements": [
+            {
+              "id": "NFR-003",
+              "description": "모든 API 통신은 HTTPS로 암호화되어야 한다",
+              "measurement": "SSL/TLS 인증서 적용",
+              "test_method": "보안 스캔"
+            },
+            {
+              "id": "NFR-004",
+              "description": "사용자 비밀번호는 해시화되어 저장되어야 한다", 
+              "measurement": "bcrypt 해시 적용",
+              "test_method": "코드 리뷰"
+            }
+          ]
+        },
+        {
+          "category": "가용성",
+          "requirements": [
+            {
+              "id": "NFR-005",
+              "description": "시스템 가용성은 99.9% 이상이어야 한다",
+              "measurement": "월간 다운타임 < 43분",
+              "test_method": "모니터링"
+            }
+          ]
+        }
+      ],
+      "system_interfaces": [
+        {
+          "name": "OpenAI API",
+          "type": "External API",
+          "description": "AI 에이전트 응답 생성을 위한 GPT-4 API 연동",
+          "requirements": ["API 키 관리", "요청 제한 처리", "에러 핸들링"]
+        },
+        {
+          "name": "Socket.IO",
+          "type": "WebSocket",
+          "description": "실시간 협업 채팅 및 알림을 위한 양방향 통신",
+          "requirements": ["연결 관리", "룸 기반 메시징", "재연결 처리"]
+        },
+        {
+          "name": "Database",
+          "type": "SQLite/PostgreSQL", 
+          "description": "사용자, 프로젝트, 산출물 데이터 저장",
+          "requirements": ["트랜잭션 처리", "백업/복구", "마이그레이션"]
+        }
+      ],
+      "constraints": [
+        {
+          "type": "기술적 제약",
+          "description": "Replit 환경의 파일시스템 및 네트워크 제한사항"
+        },
+        {
+          "type": "비용 제약",
+          "description": "OpenAI API 호출 비용 최적화 필요"
+        },
+        {
+          "type": "성능 제약",
+          "description": "SQLite의 동시 접근 제한으로 인한 확장성 고려"
+        }
+      ]
+    }
+  },
+  "save": {
+    "path_json": "artifacts/SRS_v1.json", 
+    "path_md": "artifacts/SRS_v1.md"
+  },
+  "next_actions": ["기능 명세서 작성", "시스템 아키텍처 설계", "테스트 계획 수립"]
+}

@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+
+# Environment variables (보안 중요!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.production
+*.env
+
+# API Keys and Secrets
+**/openai_api_key*
+**/secret_key*
+**/api_key*
+
+# Database
+backend/database/
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files (개발용)
+backend/test_*.py
+backend/test_server.py
+backend/init_db.py
+
+# 개발용 스크립트
+backend/start_server.py
+
+# Temporary files
+*.tmp
+*.temp

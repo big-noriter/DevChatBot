@@ -1,0 +1,254 @@
+{
+  "artifact": {
+    "type": "ERD",
+    "title": "AI 개발팀 오케스트레이터 데이터베이스 설계",
+    "version": 1,
+    "json": {
+      "entities": [
+        {
+          "name": "User",
+          "description": "시스템 사용자 정보",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "사용자 고유 식별자"},
+            {"name": "email", "type": "VARCHAR(255)", "constraints": ["UNIQUE", "NOT NULL"], "description": "로그인용 이메일"},
+            {"name": "password_hash", "type": "VARCHAR(255)", "constraints": ["NOT NULL"], "description": "bcrypt 해시된 비밀번호"},
+            {"name": "name", "type": "VARCHAR(100)", "constraints": ["NOT NULL"], "description": "사용자 이름"},
+            {"name": "avatar_url", "type": "VARCHAR(500)", "constraints": ["NULL"], "description": "프로필 이미지 URL"},
+            {"name": "created_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "계정 생성 시간"},
+            {"name": "updated_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "마지막 수정 시간"}
+          ]
+        },
+        {
+          "name": "Project",
+          "description": "사용자의 개발 프로젝트",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "프로젝트 고유 식별자"},
+            {"name": "name", "type": "VARCHAR(200)", "constraints": ["NOT NULL"], "description": "프로젝트 이름"},
+            {"name": "description", "type": "TEXT", "constraints": ["NULL"], "description": "프로젝트 설명"},
+            {"name": "founder_input", "type": "TEXT", "constraints": ["NOT NULL"], "description": "창업자가 입력한 원본 아이디어"},
+            {"name": "status", "type": "ENUM", "constraints": ["DEFAULT 'DRAFT'"], "description": "프로젝트 상태", "enum_values": ["DRAFT", "ACTIVE", "COMPLETED", "ARCHIVED"]},
+            {"name": "owner_id", "type": "UUID", "constraints": ["REFERENCES User(id)"], "description": "프로젝트 소유자"},
+            {"name": "project_json", "type": "JSON", "constraints": ["NULL"], "description": "project.json 전체 데이터"},
+            {"name": "created_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "프로젝트 생성 시간"},
+            {"name": "updated_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "마지막 수정 시간"}
+          ]
+        },
+        {
+          "name": "Artifact",
+          "description": "프로젝트 산출물 (PRD, SRS, ERD 등)",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "산출물 고유 식별자"},
+            {"name": "project_id", "type": "UUID", "constraints": ["REFERENCES Project(id)"], "description": "소속 프로젝트"},
+            {"name": "type", "type": "ENUM", "constraints": ["NOT NULL"], "description": "산출물 타입", "enum_values": ["PRD", "SRS", "FSD", "ERD", "API", "WF", "POLICY", "BIZ", "INV", "UI"]},
+            {"name": "title", "type": "VARCHAR(300)", "constraints": ["NOT NULL"], "description": "산출물 제목"},
+            {"name": "body_json", "type": "JSON", "constraints": ["NULL"], "description": "구조화된 JSON 데이터"},
+            {"name": "body_md", "type": "TEXT", "constraints": ["NULL"], "description": "Markdown 형식 내용"},
+            {"name": "version", "type": "INTEGER", "constraints": ["DEFAULT 1"], "description": "버전 번호"},
+            {"name": "created_by", "type": "UUID", "constraints": ["REFERENCES User(id)"], "description": "생성자"},
+            {"name": "created_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "생성 시간"},
+            {"name": "updated_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "수정 시간"}
+          ]
+        },
+        {
+          "name": "Message",
+          "description": "AI 협업 채팅 메시지",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "메시지 고유 식별자"},
+            {"name": "project_id", "type": "UUID", "constraints": ["REFERENCES Project(id)"], "description": "소속 프로젝트"},
+            {"name": "role", "type": "ENUM", "constraints": ["NOT NULL"], "description": "AI 역할", "enum_values": ["PM", "BE", "FE", "OPS", "DATA", "MKT", "INV", "DES", "LEGAL", "CA"]},
+            {"name": "content", "type": "TEXT", "constraints": ["NOT NULL"], "description": "메시지 내용"},
+            {"name": "decisions", "type": "JSON", "constraints": ["NULL"], "description": "의사결정 데이터"},
+            {"name": "session_id", "type": "VARCHAR(100)", "constraints": ["NULL"], "description": "협업 세션 ID"},
+            {"name": "created_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "메시지 생성 시간"}
+          ]
+        },
+        {
+          "name": "Run",
+          "description": "코드 실행 기록",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "실행 고유 식별자"},
+            {"name": "project_id", "type": "UUID", "constraints": ["REFERENCES Project(id)"], "description": "소속 프로젝트"},
+            {"name": "command", "type": "VARCHAR(1000)", "constraints": ["NOT NULL"], "description": "실행된 명령어"},
+            {"name": "status", "type": "ENUM", "constraints": ["DEFAULT 'PENDING'"], "description": "실행 상태", "enum_values": ["PENDING", "RUNNING", "SUCCESS", "FAILED"]},
+            {"name": "stdout", "type": "TEXT", "constraints": ["NULL"], "description": "표준 출력"},
+            {"name": "stderr", "type": "TEXT", "constraints": ["NULL"], "description": "에러 출력"},
+            {"name": "exit_code", "type": "INTEGER", "constraints": ["NULL"], "description": "종료 코드"},
+            {"name": "started_by", "type": "UUID", "constraints": ["REFERENCES User(id)"], "description": "실행 요청자"},
+            {"name": "started_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "실행 시작 시간"},
+            {"name": "completed_at", "type": "TIMESTAMP", "constraints": ["NULL"], "description": "실행 완료 시간"}
+          ]
+        },
+        {
+          "name": "Deploy",
+          "description": "배포 기록",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "배포 고유 식별자"},
+            {"name": "project_id", "type": "UUID", "constraints": ["REFERENCES Project(id)"], "description": "소속 프로젝트"},
+            {"name": "status", "type": "VARCHAR(50)", "constraints": ["NOT NULL"], "description": "배포 상태"},
+            {"name": "url", "type": "VARCHAR(500)", "constraints": ["NULL"], "description": "배포된 URL"},
+            {"name": "branch", "type": "VARCHAR(100)", "constraints": ["DEFAULT 'main'"], "description": "배포 브랜치"},
+            {"name": "commit_hash", "type": "VARCHAR(40)", "constraints": ["NULL"], "description": "커밋 해시"},
+            {"name": "triggered_by", "type": "UUID", "constraints": ["REFERENCES User(id)"], "description": "배포 요청자"},
+            {"name": "started_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "배포 시작 시간"},
+            {"name": "completed_at", "type": "TIMESTAMP", "constraints": ["NULL"], "description": "배포 완료 시간"}
+          ]
+        },
+        {
+          "name": "Alert",
+          "description": "시스템 알림",
+          "attributes": [
+            {"name": "id", "type": "UUID", "constraints": ["PRIMARY KEY"], "description": "알림 고유 식별자"},
+            {"name": "project_id", "type": "UUID", "constraints": ["REFERENCES Project(id)"], "description": "관련 프로젝트"},
+            {"name": "type", "type": "VARCHAR(50)", "constraints": ["NOT NULL"], "description": "알림 타입"},
+            {"name": "message", "type": "VARCHAR(500)", "constraints": ["NOT NULL"], "description": "알림 메시지"},
+            {"name": "level", "type": "ENUM", "constraints": ["DEFAULT 'INFO'"], "description": "알림 레벨", "enum_values": ["INFO", "WARN", "ERROR"]},
+            {"name": "metadata", "type": "JSON", "constraints": ["NULL"], "description": "추가 메타데이터"},
+            {"name": "read", "type": "BOOLEAN", "constraints": ["DEFAULT FALSE"], "description": "읽음 여부"},
+            {"name": "created_at", "type": "TIMESTAMP", "constraints": ["DEFAULT CURRENT_TIMESTAMP"], "description": "알림 생성 시간"}
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "name": "User_Project",
+          "type": "ONE_TO_MANY",
+          "from": "User",
+          "to": "Project",
+          "foreign_key": "owner_id",
+          "description": "한 사용자는 여러 프로젝트를 소유할 수 있다"
+        },
+        {
+          "name": "Project_Artifact",
+          "type": "ONE_TO_MANY", 
+          "from": "Project",
+          "to": "Artifact",
+          "foreign_key": "project_id",
+          "description": "한 프로젝트는 여러 산출물을 가질 수 있다"
+        },
+        {
+          "name": "User_Artifact",
+          "type": "ONE_TO_MANY",
+          "from": "User", 
+          "to": "Artifact",
+          "foreign_key": "created_by",
+          "description": "한 사용자는 여러 산출물을 생성할 수 있다"
+        },
+        {
+          "name": "Project_Message",
+          "type": "ONE_TO_MANY",
+          "from": "Project",
+          "to": "Message", 
+          "foreign_key": "project_id",
+          "description": "한 프로젝트는 여러 협업 메시지를 가질 수 있다"
+        },
+        {
+          "name": "Project_Run",
+          "type": "ONE_TO_MANY",
+          "from": "Project",
+          "to": "Run",
+          "foreign_key": "project_id", 
+          "description": "한 프로젝트는 여러 코드 실행 기록을 가질 수 있다"
+        },
+        {
+          "name": "User_Run",
+          "type": "ONE_TO_MANY",
+          "from": "User",
+          "to": "Run",
+          "foreign_key": "started_by",
+          "description": "한 사용자는 여러 코드 실행을 요청할 수 있다"
+        },
+        {
+          "name": "Project_Deploy",
+          "type": "ONE_TO_MANY",
+          "from": "Project", 
+          "to": "Deploy",
+          "foreign_key": "project_id",
+          "description": "한 프로젝트는 여러 배포 기록을 가질 수 있다"
+        },
+        {
+          "name": "User_Deploy",
+          "type": "ONE_TO_MANY",
+          "from": "User",
+          "to": "Deploy",
+          "foreign_key": "triggered_by",
+          "description": "한 사용자는 여러 배포를 요청할 수 있다"
+        },
+        {
+          "name": "Project_Alert",
+          "type": "ONE_TO_MANY",
+          "from": "Project",
+          "to": "Alert",
+          "foreign_key": "project_id",
+          "description": "한 프로젝트는 여러 알림을 가질 수 있다"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_user_email",
+          "table": "User",
+          "columns": ["email"],
+          "type": "UNIQUE",
+          "description": "이메일 기반 빠른 로그인 조회"
+        },
+        {
+          "name": "idx_project_owner_status",
+          "table": "Project", 
+          "columns": ["owner_id", "status"],
+          "type": "COMPOSITE",
+          "description": "사용자별 프로젝트 상태 필터링"
+        },
+        {
+          "name": "idx_artifact_project_type_version",
+          "table": "Artifact",
+          "columns": ["project_id", "type", "version"],
+          "type": "COMPOSITE", 
+          "description": "프로젝트별 산출물 타입과 버전 조회"
+        },
+        {
+          "name": "idx_message_project_session_time",
+          "table": "Message",
+          "columns": ["project_id", "session_id", "created_at"],
+          "type": "COMPOSITE",
+          "description": "협업 세션별 메시지 시간순 조회"
+        },
+        {
+          "name": "idx_run_project_status_time",
+          "table": "Run", 
+          "columns": ["project_id", "status", "started_at"],
+          "type": "COMPOSITE",
+          "description": "프로젝트별 실행 상태와 시간 조회"
+        },
+        {
+          "name": "idx_deploy_project_time",
+          "table": "Deploy",
+          "columns": ["project_id", "started_at"],
+          "type": "COMPOSITE",
+          "description": "프로젝트별 배포 이력 시간순 조회"
+        },
+        {
+          "name": "idx_alert_project_level_read_time",
+          "table": "Alert",
+          "columns": ["project_id", "level", "read", "created_at"],
+          "type": "COMPOSITE",
+          "description": "프로젝트별 알림 레벨과 읽음 상태 조회"
+        }
+      ],
+      "migration_strategy": {
+        "development": "SQLite 사용으로 빠른 개발 및 테스트",
+        "production": "PostgreSQL로 마이그레이션하여 확장성 확보",
+        "migration_steps": [
+          "1. SQLite 스키마 생성 및 개발",
+          "2. 데이터 마이그레이션 스크립트 작성",
+          "3. PostgreSQL 스키마 생성",
+          "4. 데이터 이전 및 검증",
+          "5. 애플리케이션 설정 변경"
+        ]
+      }
+    }
+  },
+  "save": {
+    "path_json": "artifacts/ERD_v1.json",
+    "path_md": "artifacts/ERD_v1.md"
+  },
+  "next_actions": ["데이터베이스 스키마 생성", "ORM 모델 구현", "마이그레이션 스크립트 작성"]
+}

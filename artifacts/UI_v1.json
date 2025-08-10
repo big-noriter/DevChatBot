@@ -1,0 +1,423 @@
+{
+  "artifact": {
+    "type": "UI",
+    "title": "AI 개발팀 오케스트레이터 화면 설계서",
+    "version": 1,
+    "json": {
+      "design_system": {
+        "colors": {
+          "primary": "#2563eb",
+          "secondary": "#64748b", 
+          "success": "#10b981",
+          "warning": "#f59e0b",
+          "error": "#ef4444",
+          "background": "#ffffff",
+          "surface": "#f8fafc",
+          "text_primary": "#1e293b",
+          "text_secondary": "#64748b"
+        },
+        "typography": {
+          "font_family": "Inter, system-ui, sans-serif",
+          "sizes": {
+            "xs": "12px",
+            "sm": "14px", 
+            "base": "16px",
+            "lg": "18px",
+            "xl": "20px",
+            "2xl": "24px",
+            "3xl": "30px"
+          }
+        },
+        "spacing": {
+          "xs": "4px",
+          "sm": "8px",
+          "md": "16px",
+          "lg": "24px",
+          "xl": "32px",
+          "2xl": "48px"
+        },
+        "breakpoints": {
+          "mobile": "640px",
+          "tablet": "768px", 
+          "desktop": "1024px",
+          "wide": "1280px"
+        }
+      },
+      "pages": [
+        {
+          "route": "/",
+          "title": "랜딩 페이지",
+          "layout": "public",
+          "components": [
+            {
+              "name": "Hero",
+              "description": "메인 히어로 섹션",
+              "props": {
+                "title": "AI 개발팀과 함께하는 아이디어 실현",
+                "subtitle": "창업자의 아이디어를 10개 역할의 AI 전문가가 완전한 개발 프로젝트로 변환합니다",
+                "cta_text": "무료로 시작하기"
+              },
+              "layout": "flex flex-col items-center text-center py-20"
+            },
+            {
+              "name": "Features",
+              "description": "주요 기능 소개",
+              "props": {
+                "features": [
+                  {"icon": "users", "title": "10개 역할 AI 팀", "desc": "PM부터 투자전문가까지 완전한 팀 구성"},
+                  {"icon": "document", "title": "자동 문서 생성", "desc": "PRD부터 투자제안서까지 10개 산출물"},
+                  {"icon": "code", "title": "즉시 실행 가능", "desc": "생성된 코드를 바로 테스트하고 배포"}
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "route": "/auth/login",
+          "title": "로그인",
+          "layout": "auth",
+          "components": [
+            {
+              "name": "LoginForm",
+              "description": "로그인 폼",
+              "props": {
+                "fields": ["email", "password"],
+                "submit_text": "로그인",
+                "forgot_password_link": true,
+                "social_login": ["google", "github"]
+              },
+              "validation": {
+                "email": "required|email",
+                "password": "required|min:8"
+              },
+              "layout": "max-w-md mx-auto p-6 bg-white rounded-lg shadow-md"
+            }
+          ]
+        },
+        {
+          "route": "/projects",
+          "title": "프로젝트 리스트",
+          "layout": "dashboard",
+          "components": [
+            {
+              "name": "ProjectHeader",
+              "description": "프로젝트 페이지 헤더",
+              "props": {
+                "title": "내 프로젝트",
+                "create_button": true
+              },
+              "layout": "flex justify-between items-center mb-6"
+            },
+            {
+              "name": "ProjectFilters",
+              "description": "프로젝트 필터링",
+              "props": {
+                "filters": ["status", "created_date"],
+                "search": true
+              },
+              "layout": "flex gap-4 mb-4"
+            },
+            {
+              "name": "ProjectGrid",
+              "description": "프로젝트 카드 그리드",
+              "props": {
+                "columns": "responsive",
+                "gap": "md"
+              },
+              "layout": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            },
+            {
+              "name": "ProjectCard",
+              "description": "개별 프로젝트 카드",
+              "props": {
+                "title": "string",
+                "description": "string",
+                "status": "enum",
+                "created_at": "date",
+                "progress": "number"
+              },
+              "layout": "p-6 bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow"
+            },
+            {
+              "name": "CreateProjectModal",
+              "description": "프로젝트 생성 모달",
+              "props": {
+                "fields": ["name", "description", "founder_input"],
+                "submit_text": "프로젝트 생성"
+              },
+              "validation": {
+                "name": "required|max:200",
+                "founder_input": "required|min:10"
+              }
+            }
+          ]
+        },
+        {
+          "route": "/projects/:id",
+          "title": "프로젝트 대시보드",
+          "layout": "dashboard",
+          "components": [
+            {
+              "name": "ProjectSummary",
+              "description": "프로젝트 개요",
+              "props": {
+                "name": "string",
+                "status": "enum",
+                "created_at": "date",
+                "last_activity": "date"
+              },
+              "layout": "bg-white p-6 rounded-lg shadow-sm mb-6"
+            },
+            {
+              "name": "ProgressChart",
+              "description": "진행률 차트",
+              "props": {
+                "type": "donut",
+                "data": "artifacts_completion"
+              },
+              "layout": "bg-white p-6 rounded-lg shadow-sm"
+            },
+            {
+              "name": "ArtifactStatus",
+              "description": "산출물 상태 표시",
+              "props": {
+                "artifacts": [
+                  {"type": "PRD", "status": "completed", "version": 1},
+                  {"type": "SRS", "status": "in_progress", "version": 1},
+                  {"type": "ERD", "status": "pending", "version": 0}
+                ]
+              },
+              "layout": "grid grid-cols-2 md:grid-cols-5 gap-4"
+            },
+            {
+              "name": "RecentActivity",
+              "description": "최근 활동 피드",
+              "props": {
+                "activities": "array",
+                "limit": 10
+              },
+              "layout": "bg-white p-6 rounded-lg shadow-sm"
+            },
+            {
+              "name": "QuickActions",
+              "description": "빠른 액션 버튼들",
+              "props": {
+                "actions": ["start_collab", "view_artifacts", "run_code", "deploy"]
+              },
+              "layout": "flex gap-4 mt-6"
+            }
+          ]
+        },
+        {
+          "route": "/projects/:id/collab",
+          "title": "AI 협업 채팅",
+          "layout": "fullscreen",
+          "components": [
+            {
+              "name": "CollabHeader",
+              "description": "협업 헤더",
+              "props": {
+                "project_name": "string",
+                "session_status": "enum",
+                "participants": "array"
+              },
+              "layout": "flex justify-between items-center p-4 border-b"
+            },
+            {
+              "name": "RoleSelector",
+              "description": "AI 역할 선택기",
+              "props": {
+                "roles": ["PM", "BE", "FE", "OPS", "DATA", "MKT", "INV", "DES", "LEGAL", "CA"],
+                "active_role": "string"
+              },
+              "layout": "flex gap-2 p-4 bg-gray-50 overflow-x-auto"
+            },
+            {
+              "name": "ChatInterface",
+              "description": "채팅 인터페이스",
+              "props": {
+                "messages": "array",
+                "auto_scroll": true,
+                "typing_indicator": true
+              },
+              "layout": "flex-1 overflow-y-auto p-4 space-y-4"
+            },
+            {
+              "name": "MessageBubble",
+              "description": "개별 메시지 버블",
+              "props": {
+                "role": "string",
+                "content": "string",
+                "timestamp": "date",
+                "decisions": "object"
+              },
+              "layout": "flex gap-3 p-4 rounded-lg bg-white shadow-sm"
+            },
+            {
+              "name": "PromptPanel",
+              "description": "프롬프트 입력 패널",
+              "props": {
+                "placeholder": "아이디어를 입력하세요...",
+                "submit_text": "협업 시작",
+                "max_length": 2000
+              },
+              "layout": "p-4 border-t bg-white"
+            },
+            {
+              "name": "ProgressTracker",
+              "description": "협업 진행 상황 추적",
+              "props": {
+                "steps": ["분석", "설계", "문서화", "검토", "완료"],
+                "current_step": "number"
+              },
+              "layout": "fixed right-4 top-1/2 transform -translate-y-1/2"
+            }
+          ]
+        },
+        {
+          "route": "/projects/:id/artifacts",
+          "title": "산출물 관리",
+          "layout": "dashboard",
+          "components": [
+            {
+              "name": "ArtifactTable",
+              "description": "산출물 테이블",
+              "props": {
+                "columns": ["type", "title", "version", "updated_at", "actions"],
+                "sortable": true,
+                "filterable": true
+              },
+              "layout": "bg-white rounded-lg shadow-sm overflow-hidden"
+            },
+            {
+              "name": "DocumentEditor",
+              "description": "문서 편집기",
+              "props": {
+                "mode": "split",
+                "formats": ["json", "markdown"],
+                "auto_save": true
+              },
+              "layout": "h-full flex"
+            },
+            {
+              "name": "VersionPanel",
+              "description": "버전 관리 패널",
+              "props": {
+                "versions": "array",
+                "current_version": "number",
+                "diff_view": true
+              },
+              "layout": "w-80 bg-gray-50 p-4 overflow-y-auto"
+            },
+            {
+              "name": "ExportOptions",
+              "description": "내보내기 옵션",
+              "props": {
+                "formats": ["pdf", "docx", "json", "md"],
+                "bulk_export": true
+              },
+              "layout": "flex gap-2"
+            }
+          ]
+        },
+        {
+          "route": "/projects/:id/console",
+          "title": "코드 실행/테스트",
+          "layout": "fullscreen",
+          "components": [
+            {
+              "name": "CodeEditor",
+              "description": "코드 편집기",
+              "props": {
+                "language": "auto-detect",
+                "theme": "vs-dark",
+                "auto_complete": true,
+                "syntax_highlight": true
+              },
+              "layout": "flex-1"
+            },
+            {
+              "name": "FileExplorer",
+              "description": "파일 탐색기",
+              "props": {
+                "tree_view": true,
+                "file_operations": ["create", "delete", "rename"],
+                "search": true
+              },
+              "layout": "w-64 bg-gray-900 text-white"
+            },
+            {
+              "name": "TestRunner",
+              "description": "테스트 실행기",
+              "props": {
+                "test_frameworks": ["jest", "pytest", "mocha"],
+                "coverage": true
+              },
+              "layout": "bg-white p-4 border-t"
+            },
+            {
+              "name": "OutputPane",
+              "description": "출력 패널",
+              "props": {
+                "tabs": ["output", "terminal", "problems"],
+                "auto_scroll": true,
+                "clear_button": true
+              },
+              "layout": "h-64 bg-black text-green-400 font-mono"
+            }
+          ]
+        }
+      ],
+      "responsive_design": {
+        "mobile_first": true,
+        "breakpoints": {
+          "mobile": "max-width: 640px",
+          "tablet": "641px - 1024px", 
+          "desktop": "1025px+"
+        },
+        "adaptations": {
+          "mobile": {
+            "navigation": "bottom_tabs",
+            "sidebar": "drawer",
+            "table": "card_view",
+            "modal": "fullscreen"
+          },
+          "tablet": {
+            "navigation": "side_nav",
+            "sidebar": "collapsible",
+            "table": "horizontal_scroll"
+          }
+        }
+      },
+      "accessibility": {
+        "wcag_level": "AA",
+        "features": [
+          "keyboard_navigation",
+          "screen_reader_support", 
+          "high_contrast_mode",
+          "focus_indicators",
+          "alt_text_images",
+          "aria_labels"
+        ],
+        "color_contrast": {
+          "normal_text": "4.5:1",
+          "large_text": "3:1",
+          "ui_components": "3:1"
+        }
+      },
+      "performance": {
+        "loading_states": true,
+        "skeleton_screens": true,
+        "lazy_loading": true,
+        "code_splitting": true,
+        "image_optimization": true,
+        "bundle_size_limit": "250kb"
+      }
+    }
+  },
+  "save": {
+    "path_json": "artifacts/UI_v1.json",
+    "path_md": "artifacts/UI_v1.md"
+  },
+  "next_actions": ["컴포넌트 구현", "디자인 시스템 적용", "반응형 테스트"]
+}

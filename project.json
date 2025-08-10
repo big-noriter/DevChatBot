@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "project_id": "ai_dev_orchestrator_001",
+    "name": "AI 개발팀 오케스트레이터",
+    "version": "v1.0.0",
+    "created_at": "2025-08-10T00:00:00Z",
+    "updated_at": "2025-08-10T00:00:00Z",
+    "stack": {
+      "frontend": "Next.js 14 / React 18",
+      "backend": "FastAPI 0.111",
+      "db": "SQLite (dev) → PostgreSQL 16 (prod)",
+      "realtime": "Socket.IO",
+      "deploy": "Replit + Docker (option: Vercel/Railway)"
+    }
+  },
+  "founder_input": "AI 개발팀 오케스트레이터 시스템을 구현하고 싶습니다. 창업자의 아이디어를 받아 10개 역할(PM, 백엔드, 프론트엔드, 시스템관리자, 데이터전문가, 마케팅, 투자, 디자이너, 법률, 소비자분석)의 협업 채팅을 통해 PRD부터 투자제안서까지 모든 산출물을 자동 생성하는 플랫폼입니다. 회원 로그인으로 개인별 프로젝트를 관리하고, 실시간 협업, 코드 실행/테스트, 배포 모니터링까지 포함된 올인원 개발 도구를 만들고자 합니다.",
+  "goals": [
+    "창업자 아이디어를 완전한 개발 프로젝트로 자동 변환",
+    "10개 역할의 AI 에이전트 협업을 통한 포괄적 산출물 생성",
+    "project.json 기반 재현 가능한 개발 프로세스 구축",
+    "리플릿 환경에서 즉시 실행 가능한 웹앱 제공"
+  ],
+  "personas": [
+    {
+      "id": "U1",
+      "name": "스타트업 창업자",
+      "goals": ["아이디어를 빠르게 검증하고 MVP 개발", "투자 유치를 위한 완전한 문서화"],
+      "pains": ["기술 지식 부족으로 개발팀과 소통 어려움", "산출물 작성에 시간 과다 소요", "일관성 있는 프로젝트 관리 부족"]
+    },
+    {
+      "id": "U2", 
+      "name": "개발팀 리더",
+      "goals": ["체계적인 요구사항 정의", "효율적인 개발 프로세스 구축"],
+      "pains": ["모호한 요구사항으로 인한 반복 작업", "문서화 작업의 번거로움", "팀원 간 정보 공유 부족"]
+    },
+    {
+      "id": "U3",
+      "name": "투자자/VC",
+      "goals": ["투자 대상의 기술적 타당성 검증", "시장성과 수익성 분석"],
+      "pains": ["기술 문서 이해의 어려움", "비즈니스 모델 검증 시간 소요"]
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "as": "스타트업 창업자",
+      "want": "아이디어를 입력하면 10개 역할의 AI 팀이 협업해서 완전한 개발 문서를 생성",
+      "so_that": "기술팀 없이도 투자 유치와 개발 착수가 가능하다"
+    },
+    {
+      "id": "UC-02", 
+      "as": "개발팀 리더",
+      "want": "생성된 산출물을 실시간으로 수정하고 팀원들과 협업",
+      "so_that": "요구사항 변경에 빠르게 대응하고 일관성을 유지한다"
+    },
+    {
+      "id": "UC-03",
+      "as": "사용자",
+      "want": "생성된 코드를 바로 실행하고 테스트",
+      "so_that": "개발 환경 구축 없이 즉시 검증할 수 있다"
+    },
+    {
+      "id": "UC-04",
+      "as": "프로젝트 관리자",
+      "want": "여러 프로젝트를 대시보드에서 통합 관리",
+      "so_that": "진행 상황을 한눈에 파악하고 리소스를 효율적으로 배분한다"
+    }
+  ],
+  "mvp_scope": ["F-01", "F-02", "F-03", "F-04", "F-07", "F-08"],
+  "features": [
+    {
+      "id": "F-01",
+      "name": "회원 인증 시스템",
+      "priority": "MUST",
+      "desc": "이메일/비밀번호 로그인, JWT 토큰 기반 인증, 개인별 프로젝트 소유권 관리",
+      "kpi": "회원가입률, 로그인 성공률"
+    },
+    {
+      "id": "F-02", 
+      "name": "프로젝트 리스트 관리",
+      "priority": "MUST",
+      "desc": "개인별 프로젝트 생성/조회/수정/삭제, 상태별 필터링, 검색 기능",
+      "kpi": "프로젝트 생성 수, 활성 프로젝트 비율"
+    },
+    {
+      "id": "F-03",
+      "name": "프로젝트 대시보드", 
+      "priority": "MUST",
+      "desc": "프로젝트 개요, 진행률, 산출물 현황, 최근 활동 요약",
+      "kpi": "대시보드 체류 시간, 기능 사용률"
+    },
+    {
+      "id": "F-04",
+      "name": "AI 협업 채팅 (10개 역할)",
+      "priority": "MUST", 
+      "desc": "PM, 백엔드, 프론트엔드, 시스템관리자, 데이터전문가, 마케팅, 투자, 디자이너, 법률, 소비자분석 역할의 AI 에이전트 협업",
+      "kpi": "협업 세션 완료율, 평균 협업 시간"
+    },
+    {
+      "id": "F-05",
+      "name": "산출물 CRUD",
+      "priority": "MUST",
+      "desc": "PRD, SRS, FSD, ERD, API, WF, POLICY, BIZ, INV, UI 문서의 생성/조회/수정/삭제, 버전 관리",
+      "kpi": "산출물 생성 수, 수정 빈도"
+    },
+    {
+      "id": "F-06",
+      "name": "코드 실행/테스트 콘솔",
+      "priority": "SHOULD",
+      "desc": "생성된 코드의 실시간 실행, 테스트 결과 확인, 디버깅 지원",
+      "kpi": "코드 실행 성공률, 테스트 통과율"
+    },
+    {
+      "id": "F-07",
+      "name": "배포 모니터링",
+      "priority": "SHOULD", 
+      "desc": "Replit 배포 상태 추적, 성능 메트릭, 에러 모니터링",
+      "kpi": "배포 성공률, 평균 응답 시간"
+    },
+    {
+      "id": "F-08",
+      "name": "실시간 알림/로그 패널",
+      "priority": "MUST",
+      "desc": "협업 진행 상황, 산출물 변경, 시스템 이벤트의 실시간 알림",
+      "kpi": "알림 확인률, 실시간 접속자 수"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "랜딩 페이지",
+      "components": ["Hero", "Features", "Pricing", "CTA"]
+    },
+    {
+      "route": "/auth/login",
+      "title": "로그인",
+      "components": ["LoginForm", "SocialLogin", "ForgotPassword"]
+    },
+    {
+      "route": "/auth/register", 
+      "title": "회원가입",
+      "components": ["RegisterForm", "TermsAgreement"]
+    },
+    {
+      "route": "/projects",
+      "title": "프로젝트 리스트",
+      "components": ["ProjectCard", "CreateProjectModal", "SearchFilter", "StatusFilter"]
+    },
+    {
+      "route": "/projects/:id",
+      "title": "프로젝트 대시보드", 
+      "components": ["ProjectSummary", "ProgressChart", "ArtifactStatus", "RecentActivity", "TeamMembers"]
+    },
+    {
+      "route": "/projects/:id/collab",
+      "title": "AI 협업 채팅",
+      "components": ["RoleSelector", "ChatInterface", "PromptPanel", "DecisionLog", "ProgressTracker"]
+    },
+    {
+      "route": "/projects/:id/artifacts",
+      "title": "산출물 관리",
+      "components": ["ArtifactTable", "DocumentEditor", "VersionPanel", "ExportOptions", "TemplateLibrary"]
+    },
+    {
+      "route": "/projects/:id/console",
+      "title": "코드 실행/테스트",
+      "components": ["CodeEditor", "TestRunner", "OutputPane", "DebugPanel", "FileExplorer"]
+    },
+    {
+      "route": "/projects/:id/deploy",
+      "title": "배포 모니터링",
+      "components": ["DeployStatus", "MetricsDashboard", "LogViewer", "PerformanceChart", "AlertPanel"]
+    },
+    {
+      "route": "/projects/:id/alerts",
+      "title": "알림/로그",
+      "components": ["AlertList", "LogStream", "FilterPanel", "NotificationSettings"]
+    }
+  ],
+  "api": {
+    "auth": [
+      {"method": "POST", "path": "/api/auth/register", "roles": ["public"], "in": "{email, password, name}", "out": "{user, token}"},
+      {"method": "POST", "path": "/api/auth/login", "roles": ["public"], "in": "{email, password}", "out": "{user, token}"},
+      {"method": "POST", "path": "/api/auth/logout", "roles": ["authenticated"], "in": "{}", "out": "{success}"},
+      {"method": "GET", "path": "/api/auth/me", "roles": ["authenticated"], "in": "{}", "out": "{user}"}
+    ],
+    "projects": [
+      {"method": "GET", "path": "/api/projects", "roles": ["authenticated"], "in": "{}", "out": "{projects[]}"},
+      {"method": "POST", "path": "/api/projects", "roles": ["authenticated"], "in": "{name, description, idea}", "out": "{project}"},
+      {"method": "GET", "path": "/api/projects/:id", "roles": ["owner", "member"], "in": "{}", "out": "{project}"},
+      {"method": "PATCH", "path": "/api/projects/:id", "roles": ["owner"], "in": "{name?, description?, status?}", "out": "{project}"},
+      {"method": "DELETE", "path": "/api/projects/:id", "roles": ["owner"], "in": "{}", "out": "{success}"}
+    ],
+    "collab": [
+      {"method": "POST", "path": "/api/projects/:id/collab/start", "roles": ["owner", "member"], "in": "{idea}", "out": "{session_id}"},
+      {"method": "POST", "path": "/api/projects/:id/collab/message", "roles": ["owner", "member"], "in": "{role, content}", "out": "{message}"},
+      {"method": "GET", "path": "/api/projects/:id/collab/stream", "roles": ["owner", "member"], "in": "{}", "out": "SSE stream"},
+      {"method": "GET", "path": "/api/projects/:id/collab/history", "roles": ["owner", "member"], "in": "{}", "out": "{messages[]}"}
+    ],
+    "artifacts": [
+      {"method": "GET", "path": "/api/projects/:id/artifacts", "roles": ["owner", "member"], "in": "{type?}", "out": "{artifacts[]}"},
+      {"method": "POST", "path": "/api/projects/:id/artifacts", "roles": ["owner", "member"], "in": "{type, title, body_json, body_md}", "out": "{artifact}"},
+      {"method": "GET", "path": "/api/projects/:id/artifacts/:aid", "roles": ["owner", "member"], "in": "{}", "out": "{artifact}"},
+      {"method": "PATCH", "path": "/api/projects/:id/artifacts/:aid", "roles": ["owner", "member"], "in": "{title?, body_json?, body_md?}", "out": "{artifact}"},
+      {"method": "POST", "path": "/api/projects/:id/artifacts/:aid/version", "roles": ["owner", "member"], "in": "{}", "out": "{version}"},
+      {"method": "DELETE", "path": "/api/projects/:id/artifacts/:aid", "roles": ["owner"], "in": "{}", "out": "{success}"}
+    ],
+    "runner": [
+      {"method": "POST", "path": "/api/projects/:id/runner/execute", "roles": ["owner", "member"], "in": "{command, files}", "out": "{run_id}"},
+      {"method": "GET", "path": "/api/projects/:id/runner/status/:run_id", "roles": ["owner", "member"], "in": "{}", "out": "{status, stdout, stderr}"},
+      {"method": "GET", "path": "/api/projects/:id/runner/output/:run_id", "roles": ["owner", "member"], "in": "{}", "out": "SSE stream"}
+    ],
+    "deploy": [
+      {"method": "GET", "path": "/api/projects/:id/deploy/status", "roles": ["owner", "member"], "in": "{}", "out": "{status, url, metrics}"},
+      {"method": "POST", "path": "/api/projects/:id/deploy/trigger", "roles": ["owner"], "in": "{branch?}", "out": "{deploy_id}"},
+      {"method": "GET", "path": "/api/projects/:id/deploy/logs", "roles": ["owner", "member"], "in": "{}", "out": "{logs[]}"}
+    ],
+    "alerts": [
+      {"method": "GET", "path": "/api/projects/:id/alerts", "roles": ["owner", "member"], "in": "{level?, limit?}", "out": "{alerts[]}"},
+      {"method": "POST", "path": "/api/projects/:id/alerts/mark-read", "roles": ["owner", "member"], "in": "{alert_ids[]}", "out": "{success}"},
+      {"method": "POST", "path": "/api/projects/:id/logs/ingest", "roles": ["system"], "in": "{level, message, metadata}", "out": "{success}"}
+    ]
+  },
+  "db": {
+    "entities": [
+      {
+        "name": "User",
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "email": "string UNIQUE NOT NULL",
+          "password_hash": "string NOT NULL", 
+          "name": "string NOT NULL",
+          "avatar_url": "string",
+          "created_at": "timestamp DEFAULT CURRENT_TIMESTAMP",
+          "updated_at": "timestamp DEFAULT CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "Project", 
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "name": "string NOT NULL",
+          "description": "text",
+          "founder_input": "text NOT NULL",
+          "status": "enum['DRAFT', 'ACTIVE', 'COMPLETED', 'ARCHIVED'] DEFAULT 'DRAFT'",
+          "owner_id": "uuid REFERENCES User(id)",
+          "project_json": "json",
+          "created_at": "timestamp DEFAULT CURRENT_TIMESTAMP",
+          "updated_at": "timestamp DEFAULT CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "Artifact",
+        "pk": "id", 
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "project_id": "uuid REFERENCES Project(id)",
+          "type": "enum['PRD', 'SRS', 'FSD', 'ERD', 'API', 'WF', 'POLICY', 'BIZ', 'INV', 'UI']",
+          "title": "string NOT NULL",
+          "body_json": "json",
+          "body_md": "text",
+          "version": "integer DEFAULT 1",
+          "created_by": "uuid REFERENCES User(id)",
+          "created_at": "timestamp DEFAULT CURRENT_TIMESTAMP",
+          "updated_at": "timestamp DEFAULT CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "Message",
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "project_id": "uuid REFERENCES Project(id)",
+          "role": "enum['PM', 'BE', 'FE', 'OPS', 'DATA', 'MKT', 'INV', 'DES', 'LEGAL', 'CA']",
+          "content": "text NOT NULL",
+          "decisions": "json",
+          "session_id": "string",
+          "created_at": "timestamp DEFAULT CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "Run",
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY", 
+          "project_id": "uuid REFERENCES Project(id)",
+          "command": "string NOT NULL",
+          "status": "enum['PENDING', 'RUNNING', 'SUCCESS', 'FAILED'] DEFAULT 'PENDING'",
+          "stdout": "text",
+          "stderr": "text",
+          "exit_code": "integer",
+          "started_by": "uuid REFERENCES User(id)",
+          "started_at": "timestamp DEFAULT CURRENT_TIMESTAMP",
+          "completed_at": "timestamp"
+        }
+      },
+      {
+        "name": "Deploy",
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "project_id": "uuid REFERENCES Project(id)", 
+          "status": "string NOT NULL",
+          "url": "string",
+          "branch": "string DEFAULT 'main'",
+          "commit_hash": "string",
+          "triggered_by": "uuid REFERENCES User(id)",
+          "started_at": "timestamp DEFAULT CURRENT_TIMESTAMP",
+          "completed_at": "timestamp"
+        }
+      },
+      {
+        "name": "Alert",
+        "pk": "id",
+        "fields": {
+          "id": "uuid PRIMARY KEY",
+          "project_id": "uuid REFERENCES Project(id)",
+          "type": "string NOT NULL",
+          "message": "string NOT NULL", 
+          "level": "enum['INFO', 'WARN', 'ERROR'] DEFAULT 'INFO'",
+          "metadata": "json",
+          "read": "boolean DEFAULT FALSE",
+          "created_at": "timestamp DEFAULT CURRENT_TIMESTAMP"
+        }
+      }
+    ],
+    "indexes": [
+      "User(email)",
+      "Project(owner_id, status)",
+      "Artifact(project_id, type, version)",
+      "Message(project_id, session_id, created_at)",
+      "Run(project_id, status, started_at)",
+      "Deploy(project_id, started_at)",
+      "Alert(project_id, level, read, created_at)"
+    ]
+  },
+  "assumptions": [
+    "모든 산출물은 JSON+MD 동시 저장으로 구조화와 가독성 확보",
+    "실시간 협업은 Socket.IO WebSocket 사용",
+    "개발 환경은 SQLite, 프로덕션은 PostgreSQL 마이그레이션",
+    "Replit 파일시스템과 배포 환경 활용",
+    "AI 역할별 에이전트는 OpenAI GPT-4 기반 구현",
+    "코드 실행은 샌드박스 환경에서 보안 제한",
+    "사용자 인증은 JWT 토큰 기반, 세션 관리는 Redis 캐시"
+  ],
+  "policies": {
+    "auth": "JWT",
+    "roles": ["OWNER", "MEMBER", "VIEWER", "ADMIN"],
+    "retention": {
+      "logs_days": 90,
+      "artifacts_keep": "forever",
+      "runs_keep_days": 30
+    },
+    "security": {
+      "password_min_length": 8,
+      "session_timeout_hours": 24,
+      "rate_limit_per_minute": 60,
+      "max_file_size_mb": 10
+    }
+  }
+}
